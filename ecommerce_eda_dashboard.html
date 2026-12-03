@@ -9,13 +9,14 @@
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --success: #15803d;
-      --warn: #b45309;
-      --danger: #b91c1c;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --slate-bar: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,13 +26,13 @@
       line-height: 1.5;
       padding: 20px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px 24px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -39,114 +40,232 @@
       gap: 12px;
     }
     header h1 { font-size: 1.45rem; font-weight: 700; }
-    header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #bfdbfe;
-    }
-    .upload-bar {
+    header p { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .toolbar {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
     }
-    .upload-info h3 { font-size: 0.96rem; font-weight: 600; }
-    .upload-info p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .upload-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.15s ease;
     }
-    .btn:hover { background: #1d4ed8; }
-    .btn-outline {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-upload {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary);
     }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    .status-pill {
+    .btn-export {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .btn-export:hover { background: #059669; color: #ffffff; border-color: #059669; }
+    .pill {
       font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 6px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
       background: #f1f5f9;
       color: var(--muted);
-      font-weight: 500;
     }
-    .status-pill.live { background: #dcfce7; color: var(--success); }
+    .pill.active-file { background: #dcfce7; color: #15803d; }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .tab-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
     .tab-btn.active {
-      background: var(--accent);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--primary);
+    }
+    .badge-warn {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
     }
     .panel { display: none; }
     .panel.active { display: block; }
+
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
     }
-    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
     .kpi-value { font-size: 1.65rem; font-weight: 700; margin: 6px 0 4px; }
-    .kpi-sub { font-size: 0.82rem; color: var(--success); }
-    .kpi-sub.warn { color: var(--warn); }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+    .kpi-sub { font-size: 0.82rem; color: #059669; }
+    .kpi-sub.warn { color: #d97706; }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 18px;
     }
-    h2 { font-size: 1.05rem; margin-bottom: 12px; }
-    .bar-row { margin-bottom: 12px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
-    .bar-track { background: #e2e8f0; border-radius: 999px; height: 9px; overflow: hidden; }
-    .bar-fill { background: var(--accent); height: 100%; border-radius: 999px; transition: width 0.3s ease; }
-    .bar-fill.danger { background: var(--danger); }
-    .bar-fill.warn { background: var(--warn); }
+    .chart-header h2 { font-size: 1.1rem; font-weight: 700; }
+    .chart-header p { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .stat-badge {
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Vertical Bar Chart */
+    .vchart-wrap {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+      padding-top: 6px;
+    }
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 230px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-bottom: 28px;
+      text-align: right;
+      min-width: 38px;
+    }
+    .vchart-area {
+      flex: 1;
+      position: relative;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      height: 230px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 0 24px;
+      align-items: flex-end;
+      background-image: repeating-linear-gradient(
+        to top,
+        transparent,
+        transparent 38px,
+        #f1f5f9 38px,
+        #f1f5f9 39px
+      );
+    }
+    .vbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      position: relative;
+    }
+    .vbar-val {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .vbar {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 8px 8px 0 0;
+      transition: height 0.35s ease;
+      min-height: 8px;
+    }
+    .vbar.fast { background: var(--green); }
+    .vbar.delayed { background: var(--amber); }
+    .vbar.severe { background: var(--rose); }
+    .vbar-label {
+      position: absolute;
+      bottom: -26px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Donut Section */
+    .donut-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      padding: 12px 0 6px;
+    }
+    .donut-ring {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .donut-hole {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .donut-hole strong { font-size: 1.25rem; font-weight: 800; }
+    .donut-hole span { font-size: 0.76rem; color: var(--muted); }
+    .legend-list { display: flex; flex-direction: column; gap: 12px; min-width: 240px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.9rem; }
+    .legend-left { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -156,21 +275,19 @@
       font-size: 0.92rem;
     }
     .check-item:last-child { border-bottom: none; }
-    .check-item input { margin-top: 4px; transform: scale(1.15); cursor: pointer; }
     pre {
       background: #0f172a;
       color: #e2e8f0;
       padding: 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow-x: auto;
       font-size: 0.83rem;
-      line-height: 1.45;
       margin-top: 8px;
     }
     .copy-btn {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
       padding: 5px 10px;
       border-radius: 6px;
       font-size: 0.8rem;
@@ -181,7 +298,7 @@
     .rec-list li {
       padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 10px;
       background: #fcfdff;
       font-size: 0.92rem;
@@ -189,8 +306,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .tag-late { background: #fee2e2; color: var(--danger); padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
-    .tag-ok { background: #dcfce7; color: var(--success); padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+    .tag-late { background: #ffe4e6; color: #be123c; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -198,82 +314,132 @@
     <header>
       <div>
         <h1>E-Commerce Sales &amp; Customer Behavior EDA</h1>
-        <p>Interactive internship portfolio &amp; live business order tracking dashboard</p>
+        <p>Interactive Data Cleaning Lab, SQL/Pandas Pipeline &amp; Business Insights Dashboard</p>
       </div>
-      <span class="badge">Project 1 &bull; Live Business EDA</span>
+      <span id="filePill" class="pill">Sample Dataset (4,820 Orders)</span>
     </header>
 
-    <div class="upload-bar">
-      <div class="upload-info">
-        <h3>Analyze Your Own Business Orders (CSV)</h3>
-        <p>Required columns: <code>order_id, category, order_date, delivery_date, price, quantity, is_returned</code></p>
+    <div class="toolbar">
+      <div class="btn-group">
+        <input type="file" id="csvFile" accept=".csv" style="display:none" />
+        <button class="btn btn-upload" onclick="document.getElementById('csvFile').click()">&#8679; Upload CSV</button>
+        <button class="btn btn-export" onclick="exportCleanedCSV()">&#8681; Export Cleaned CSV</button>
+        <button class="btn" onclick="downloadSampleCSV()">Download Sample CSV</button>
+        <button class="btn" onclick="resetSample()">Reset Sample</button>
       </div>
-      <div class="upload-actions">
-        <span id="dataStatus" class="status-pill">Viewing: Portfolio Sample Dataset</span>
-        <input type="file" id="csvInput" accept=".csv" style="display:none" />
-        <button class="btn" onclick="document.getElementById('csvInput').click()">Upload Business CSV</button>
-        <button class="btn btn-outline" onclick="downloadSampleCSV()">Download Sample CSV</button>
-        <button class="btn btn-outline" id="resetBtn" style="display:none" onclick="resetToDefault()">Reset Sample</button>
-      </div>
+      <span style="font-size:0.8rem; color:var(--muted);">
+        CSV columns: <code>order_id, customer_id, category, order_date, delivery_date, price, quantity, is_returned</code>
+      </span>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('overview', this)">1. Overview &amp; Late Orders</button>
-      <button class="tab-btn" onclick="showTab('cleaning', this)">2. Data Cleaning Lab</button>
-      <button class="tab-btn" onclick="showTab('code', this)">3. SQL &amp; Pandas Code</button>
-      <button class="tab-btn" onclick="showTab('insights', this)">4. Recommendations</button>
+      <button class="tab-btn active" onclick="openTab('overview', this)">1. Overview &amp; EDA Charts</button>
+      <button class="tab-btn" onclick="openTab('cleaning', this)">2. Data Cleaning Lab (Pandas) <span class="badge-warn">Dirty Data</span></button>
+      <button class="tab-btn" onclick="openTab('code', this)">3. SQL &amp; Pandas Code</button>
+      <button class="tab-btn" onclick="openTab('recs', this)">4. Business Recommendations</button>
     </div>
 
     <section id="overview" class="panel active">
       <div class="kpi-grid">
-        <div class="card">
+        <div class="card" style="margin-bottom:0">
           <div class="kpi-label">Clean Orders</div>
           <div class="kpi-value" id="kpiOrders">4,820</div>
-          <div class="kpi-sub" id="kpiOrdersSub">After removing duplicates &amp; invalid rows</div>
+          <div class="kpi-sub" id="kpiOrdersSub">After deduplication &amp; validation</div>
         </div>
-        <div class="card">
+        <div class="card" style="margin-bottom:0">
           <div class="kpi-label">Total Revenue</div>
-          <div class="kpi-value" id="kpiRevenue">&#8377;38.6L</div>
-          <div class="kpi-sub" id="kpiRevenueSub">Repeat buyers drive 62% revenue</div>
+          <div class="kpi-value" id="kpiRev">&#8377;38.60L</div>
+          <div class="kpi-sub" id="kpiRevSub">Avg Order Value: &#8377;801</div>
         </div>
-        <div class="card">
-          <div class="kpi-label">Late Orders (5+ Days)</div>
-          <div class="kpi-value" id="kpiLate">642 (13.3%)</div>
-          <div class="kpi-sub warn" id="kpiLateSub">Delayed beyond 4-day SLA window</div>
+        <div class="card" style="margin-bottom:0">
+          <div class="kpi-label">Late Orders (4+ Days)</div>
+          <div class="kpi-value" id="kpiLate">1,494 (31.0%)</div>
+          <div class="kpi-sub warn" id="kpiLateSub">Delayed + Severe Delay shipments</div>
         </div>
-        <div class="card">
+        <div class="card" style="margin-bottom:0">
           <div class="kpi-label">Overall Return Rate</div>
-          <div class="kpi-value" id="kpiReturn">11.4%</div>
-          <div class="kpi-sub warn" id="kpiReturnSub">Spikes sharply on late deliveries</div>
+          <div class="kpi-value" id="kpiRet">11.4%</div>
+          <div class="kpi-sub warn" id="kpiRetSub">Spikes on delayed deliveries</div>
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="card">
-          <h2>Revenue Share by Category</h2>
-          <div id="categoryBars">
-            <div class="bar-row"><div class="bar-head"><span>Apparel</span><span>34%</span></div><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div></div>
-            <div class="bar-row"><div class="bar-head"><span>Electronics</span><span>28%</span></div><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></div>
-            <div class="bar-row"><div class="bar-head"><span>Home &amp; Kitchen</span><span>20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></div>
-            <div class="bar-row"><div class="bar-head"><span>Beauty &amp; Care</span><span>18%</span></div><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div></div>
+      <!-- Vertical Bar Chart: Return Rate by Delivery Delay -->
+      <div class="card" style="margin-top:16px;">
+        <div class="chart-header">
+          <div>
+            <h2>Return Rate by Delivery Delay</h2>
+            <p>Shows how shipping delays impact order return rates</p>
           </div>
+          <span class="stat-badge" id="delayBadge">Severe Delay: 31.5%</span>
         </div>
 
-        <div class="card">
-          <h2>Delivery Speed &amp; Return Rate</h2>
-          <div id="deliveryBars">
-            <div class="bar-row"><div class="bar-head"><span>1&ndash;2 Days (Fast) &bull; 2,140 orders</span><span>6.2% return</span></div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div></div>
-            <div class="bar-row"><div class="bar-head"><span>3&ndash;4 Days (Normal) &bull; 2,038 orders</span><span>10.5% return</span></div><div class="bar-track"><div class="bar-fill warn" style="width:45%"></div></div></div>
-            <div class="bar-row"><div class="bar-head"><span>5+ Days (Late) &bull; 642 orders</span><span>21.8% return</span></div><div class="bar-track"><div class="bar-fill danger" style="width:85%"></div></div></div>
+        <div class="vchart-wrap">
+          <div class="y-axis">
+            <span>50%</span>
+            <span>40%</span>
+            <span>30%</span>
+            <span>20%</span>
+            <span>10%</span>
+            <span>0%</span>
           </div>
-          <p id="deliveryInsight" style="font-size:0.84rem; color:var(--muted); margin-top:10px;">
-            Insight: Orders delivered in 5+ days show a noticeably higher return rate.
-          </p>
+          <div class="vchart-area" id="delayBars">
+            <div class="vbar-col">
+              <span class="vbar-val" id="valFast">17.8%</span>
+              <div class="vbar fast" id="barFast" style="height: 36%;"></div>
+              <span class="vbar-label">Fast (1&ndash;3 Days)</span>
+            </div>
+            <div class="vbar-col">
+              <span class="vbar-val" id="valDelayed">29.4%</span>
+              <div class="vbar delayed" id="barDelayed" style="height: 59%;"></div>
+              <span class="vbar-label">Delayed (4&ndash;5 Days)</span>
+            </div>
+            <div class="vbar-col">
+              <span class="vbar-val" id="valSevere">31.5%</span>
+              <div class="vbar severe" id="barSevere" style="height: 63%;"></div>
+              <span class="vbar-label">Severe Delay (6+ Days)</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="card" id="lateOrdersCard" style="display:none;">
-        <h2>Late Orders Watchlist (5+ Delivery Days)</h2>
+      <!-- Donut Chart: Repeat vs. One-Time Customer Share -->
+      <div class="card">
+        <div class="chart-header">
+          <div>
+            <h2>Repeat vs. One-Time Customer Share</h2>
+            <p>Compares customer count, total orders, and revenue share</p>
+          </div>
+          <span class="stat-badge" id="repeatBadge">Repeat Rev: 92.3%</span>
+        </div>
+
+        <div class="donut-layout">
+          <div class="donut-ring" id="donutRing" style="background: conic-gradient(#4f46e5 0% 92.3%, #cbd5e1 92.3% 100%);">
+            <div class="donut-hole">
+              <strong id="donutCenter">92.3%</strong>
+              <span>Repeat Rev</span>
+            </div>
+          </div>
+
+          <div class="legend-list">
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#4f46e5"></span><strong>Repeat Buyers Revenue</strong></div>
+              <strong id="legRepeatRev">92.3%</strong>
+            </div>
+            <div class="legend-item">
+              <div class="legend-left"><span class="dot" style="background:#cbd5e1"></span><span>One-Time Buyers Revenue</span></div>
+              <span id="legOneRev">7.7%</span>
+            </div>
+            <div class="legend-item" style="border-top:1px solid var(--border); padding-top:10px;">
+              <div class="legend-left"><span class="dot" style="background:#10b981"></span><span>Repeat Customer Share</span></div>
+              <strong id="legRepeatCust">68.0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Late Orders Watchlist -->
+      <div class="card" id="lateCard" style="display:none;">
+        <h2>Late Orders Watchlist (4+ Delivery Days)</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -282,12 +448,12 @@
                 <th>Category</th>
                 <th>Order Date</th>
                 <th>Delivery Date</th>
-                <th>Days Taken</th>
+                <th>Delay</th>
                 <th>Order Value</th>
-                <th>Status</th>
+                <th>Return Status</th>
               </tr>
             </thead>
-            <tbody id="lateOrdersBody"></tbody>
+            <tbody id="lateTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -297,291 +463,288 @@
       <div class="card">
         <h2>Interactive Data Cleaning Impact Simulator</h2>
         <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
-          Toggle each data-cleaning step to see how raw order records (5,100 rows) transform into clean analysis-ready data.
+          Toggle cleaning rules to inspect how raw records are filtered before analysis.
         </p>
         <div class="check-item">
-          <input type="checkbox" id="chkDup" checked onchange="recalcClean()" />
-          <label for="chkDup"><strong>Remove Duplicate Order IDs</strong> &mdash; Drops 145 duplicate rows caused by payment gateway retries.</label>
+          <input type="checkbox" id="cDup" checked onchange="simClean()" />
+          <label for="cDup"><strong>Deduplicate <code>order_id</code></strong> &mdash; Removes duplicate order entries from retries.</label>
         </div>
         <div class="check-item">
-          <input type="checkbox" id="chkNeg" checked onchange="recalcClean()" />
-          <label for="chkNeg"><strong>Filter Invalid Prices &amp; Quantities</strong> &mdash; Removes 85 test/cancelled orders with price &le; 0 or quantity &le; 0.</label>
+          <input type="checkbox" id="cPrice" checked onchange="simClean()" />
+          <label for="cPrice"><strong>Filter Invalid Price &amp; Quantity</strong> &mdash; Drops rows where <code>price &le; 0</code> or <code>quantity &le; 0</code>.</label>
         </div>
         <div class="check-item">
-          <input type="checkbox" id="chkDate" checked onchange="recalcClean()" />
-          <label for="chkDate"><strong>Fix Impossible Delivery Dates</strong> &mdash; Removes 50 rows where delivery date was recorded earlier than order date.</label>
+          <input type="checkbox" id="cDate" checked onchange="simClean()" />
+          <label for="cDate"><strong>Validate Delivery Dates</strong> &mdash; Drops rows where <code>delivery_date &lt; order_date</code>.</label>
         </div>
-        <div class="check-item">
-          <input type="checkbox" id="chkNull" checked onchange="recalcClean()" />
-          <label for="chkNull"><strong>Impute Missing Category &amp; Discount</strong> &mdash; Fills missing categories as <code>Unknown</code> and missing discounts with median (0%).</label>
-        </div>
-        <div style="margin-top:16px; padding:12px 14px; background:var(--accent-soft); border-radius:8px; font-size:0.92rem;">
-          <strong>Resulting Dataset:</strong> <span id="cleanRows">4,820</span> valid rows |
-          <strong>Estimated Return Rate:</strong> <span id="cleanRet">11.4%</span>
+        <div style="margin-top:14px; padding:12px 14px; background:#eef2ff; border-radius:8px; font-size:0.92rem;">
+          <strong>Clean Rows:</strong> <span id="simRows">4,820</span> &nbsp;|&nbsp;
+          <strong>Cleaned Return Rate:</strong> <span id="simRet">11.4%</span>
         </div>
       </div>
     </section>
 
     <section id="code" class="panel">
-      <div class="two-col">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>Python (Pandas) Cleaning &amp; EDA</h2>
-            <button class="copy-btn" onclick="copyCode('pyCode', this)">Copy</button>
-          </div>
-          <pre id="pyCode">import pandas as pd
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>Python (Pandas) Cleaning &amp; Delay Bucket Logic</h2>
+          <button class="copy-btn" onclick="copyText('pySnippet', this)">Copy</button>
+        </div>
+        <pre id="pySnippet">import pandas as pd
 
-df = pd.read_csv("ecommerce_orders.csv")
+df = pd.read_csv("orders.csv")
 df = df.drop_duplicates(subset=["order_id"])
 df = df[(df["price"] &gt; 0) &amp; (df["quantity"] &gt; 0)]
 df["order_date"] = pd.to_datetime(df["order_date"])
 df["delivery_date"] = pd.to_datetime(df["delivery_date"])
-df = df[df["delivery_date"] &gt;= df["order_date"]]
+df = df[df["delivery_date"] &gt;= df["order_date"]].copy()
 
 df["delivery_days"] = (df["delivery_date"] - df["order_date"]).dt.days
-df["is_late"] = df["delivery_days"] &gt;= 5
+df["delay_bucket"] = pd.cut(
+    df["delivery_days"],
+    bins=[-1, 3, 5, 999],
+    labels=["Fast (1-3 Days)", "Delayed (4-5 Days)", "Severe Delay (6+ Days)"]
+)
 df["revenue"] = df["price"] * df["quantity"]
-
-print("Late Order %:", round(df["is_late"].mean() * 100, 2))</pre>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>SQL Business KPI &amp; Late Order Queries</h2>
-            <button class="copy-btn" onclick="copyCode('sqlCode', this)">Copy</button>
-          </div>
-          <pre id="sqlCode">-- Late Orders &amp; Return Rate by Delivery Window
-SELECT
-    CASE
-        WHEN DATEDIFF(day, order_date, delivery_date) &lt;= 2 THEN '1-2 Days'
-        WHEN DATEDIFF(day, order_date, delivery_date) &lt;= 4 THEN '3-4 Days'
-        ELSE '5+ Days (Late)'
-    END AS delivery_window,
-    COUNT(DISTINCT order_id) AS orders,
-    ROUND(AVG(is_returned) * 100, 2) AS return_rate_pct
-FROM orders
-WHERE price &gt; 0 AND quantity &gt; 0
-GROUP BY 1
-ORDER BY orders DESC;</pre>
-        </div>
+print(df.groupby("delay_bucket", observed=False)["is_returned"].mean() * 100)</pre>
       </div>
     </section>
 
-    <section id="insights" class="panel">
+    <section id="recs" class="panel">
       <div class="card">
-        <h2>Key EDA Findings &amp; Actionable Recommendations</h2>
+        <h2>Business Recommendations</h2>
         <ul class="rec-list">
-          <li><strong>1. Enforce 4-Day Dispatch SLA:</strong> Orders taking 5+ days show a 21.8% return rate vs. 6.2% for 1&ndash;2 day deliveries. Prioritizing fast dispatch in Apparel and Electronics can cut avoidable returns.</li>
-          <li><strong>2. Retention Campaigns for Repeat Buyers:</strong> Repeat customers generate 62% of total revenue with higher average order value. Introduce post-purchase loyalty coupons after the first successful delivery.</li>
-          <li><strong>3. Automated Ingestion Validation:</strong> Enforce database constraints for <code>price &gt; 0</code>, <code>delivery_date &gt;= order_date</code>, and unique <code>order_id</code> to prevent the 5.5% raw data loss observed during cleaning.</li>
+          <li><strong>1. Cut Severe Delays (6+ Days):</strong> Delayed and severely delayed shipments drive noticeably higher return rates. Audit slow courier lanes and set dispatch alerts at day 2.</li>
+          <li><strong>2. Reward Repeat Buyers:</strong> Repeat customers contribute the majority of revenue; launch tiered loyalty perks and early-access drops for repeat buyers.</li>
+          <li><strong>3. Automate Data Validation:</strong> Enforce <code>price &gt; 0</code>, <code>quantity &gt; 0</code>, and <code>delivery_date &gt;= order_date</code> during CSV/database ingestion.</li>
         </ul>
       </div>
     </section>
   </div>
 
   <script>
-    function showTab(id, btn) {
+    let cleanedRowsForExport = [
+      ['order_id', 'customer_id', 'category', 'order_date', 'delivery_date', 'price', 'quantity', 'is_returned', 'delivery_days', 'revenue'],
+      ['ORD-1001', 'CUST-10', 'Apparel', '2026-11-01', '2026-11-03', '1299', '1', '0', '2', '1299'],
+      ['ORD-1002', 'CUST-10', 'Electronics', '2026-11-02', '2026-11-08', '4500', '1', '1', '6', '4500'],
+      ['ORD-1003', 'CUST-22', 'Home & Kitchen', '2026-11-03', '2026-11-07', '850', '2', '0', '4', '1700']
+    ];
+
+    function openTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
     }
 
-    function recalcClean() {
-      let rows = 5100;
-      let ret = 14.2;
-      if (document.getElementById('chkDup').checked) { rows -= 145; ret -= 0.9; }
-      if (document.getElementById('chkNeg').checked) { rows -= 85; ret -= 1.1; }
-      if (document.getElementById('chkDate').checked) { rows -= 50; ret -= 0.8; }
-      document.getElementById('cleanRows').textContent = rows.toLocaleString('en-IN');
-      document.getElementById('cleanRet').textContent = ret.toFixed(1) + '%';
+    function simClean() {
+      let rows = 5100, ret = 14.2;
+      if (document.getElementById('cDup').checked) { rows -= 145; ret -= 0.9; }
+      if (document.getElementById('cPrice').checked) { rows -= 85; ret -= 1.1; }
+      if (document.getElementById('cDate').checked) { rows -= 50; ret -= 0.8; }
+      document.getElementById('simRows').textContent = rows.toLocaleString('en-IN');
+      document.getElementById('simRet').textContent = ret.toFixed(1) + '%';
     }
 
-    function copyCode(id, btn) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+        const prev = btn.textContent;
         btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = orig, 1500);
+        setTimeout(() => btn.textContent = prev, 1500);
       });
     }
 
-    function formatINR(num) {
-      if (num >= 10000000) return '\u20B9' + (num / 10000000).toFixed(2) + 'Cr';
-      if (num >= 100000) return '\u20B9' + (num / 100000).toFixed(2) + 'L';
-      return '\u20B9' + Math.round(num).toLocaleString('en-IN');
+    function fmtINR(n) {
+      if (n >= 10000000) return '\u20B9' + (n / 10000000).toFixed(2) + 'Cr';
+      if (n >= 100000) return '\u20B9' + (n / 100000).toFixed(2) + 'L';
+      return '\u20B9' + Math.round(n).toLocaleString('en-IN');
     }
 
-    function parseCSVLine(line) {
-      const result = [];
-      let cur = '', inQuotes = false;
+    function parseLine(line) {
+      const out = [];
+      let cur = '', q = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { result.push(cur.trim()); cur = ''; }
-        else { cur += ch; }
+        if (ch === '"') q = !q;
+        else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
       }
-      result.push(cur.trim());
-      return result;
+      out.push(cur.trim());
+      return out;
     }
 
-    document.getElementById('csvInput').addEventListener('change', function (e) {
+    document.getElementById('csvFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (evt) {
-        processUploadedCSV(evt.target.result, file.name);
-      };
+      reader.onload = (ev) => analyzeCSV(ev.target.result, file.name);
       reader.readAsText(file);
     });
 
-    function processUploadedCSV(csvText, fileName) {
-      const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== '');
-      if (lines.length < 2) {
-        alert('CSV file must have a header row and at least 1 data row.');
-        return;
-      }
-      const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase());
+    function analyzeCSV(text, name) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) { alert('CSV needs a header and data rows.'); return; }
+      const h = parseLine(lines[0]).map(x => x.toLowerCase());
       const idx = {
-        id: headers.indexOf('order_id'),
-        cat: headers.indexOf('category'),
-        od: headers.indexOf('order_date'),
-        dd: headers.indexOf('delivery_date'),
-        price: headers.indexOf('price'),
-        qty: headers.indexOf('quantity'),
-        ret: headers.indexOf('is_returned')
+        oid: h.indexOf('order_id'),
+        cid: h.indexOf('customer_id'),
+        cat: h.indexOf('category'),
+        od: h.indexOf('order_date'),
+        dd: h.indexOf('delivery_date'),
+        price: h.indexOf('price'),
+        qty: h.indexOf('quantity'),
+        ret: h.indexOf('is_returned')
       };
-
       if (idx.od === -1 || idx.dd === -1 || idx.price === -1) {
-        alert('Missing required columns: order_date, delivery_date, price');
+        alert('Required columns missing: order_date, delivery_date, price');
         return;
       }
 
       const seen = new Set();
-      let cleanOrders = 0, totalRev = 0, returnedCount = 0;
-      const catRev = {};
-      const win = {
-        fast: { count: 0, ret: 0 },
-        norm: { count: 0, ret: 0 },
-        late: { count: 0, ret: 0 }
+      const custOrders = {}, custRev = {};
+      const parsed = [];
+      let totalRev = 0, totalRet = 0;
+      const b = {
+        fast: { n: 0, r: 0 },
+        del: { n: 0, r: 0 },
+        sev: { n: 0, r: 0 }
       };
-      const lateList = [];
+      const lateRows = [];
 
       for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        const oid = idx.id !== -1 ? cols[idx.id] : 'ROW-' + i;
+        const c = parseLine(lines[i]);
+        const oid = idx.oid !== -1 && c[idx.oid] ? c[idx.oid] : 'ORD-' + i;
         if (seen.has(oid)) continue;
 
-        const price = parseFloat(cols[idx.price]);
-        const qty = idx.qty !== -1 ? parseFloat(cols[idx.qty]) : 1;
+        const price = parseFloat(c[idx.price]);
+        const qty = idx.qty !== -1 ? parseFloat(c[idx.qty]) : 1;
         if (isNaN(price) || price <= 0 || isNaN(qty) || qty <= 0) continue;
 
-        const oDate = new Date(cols[idx.od]);
-        const dDate = new Date(cols[idx.dd]);
-        if (isNaN(oDate) || isNaN(dDate) || dDate < oDate) continue;
+        const od = new Date(c[idx.od]);
+        const dd = new Date(c[idx.dd]);
+        if (isNaN(od) || isNaN(dd) || dd < od) continue;
 
         seen.add(oid);
-        const days = Math.round((dDate - oDate) / (1000 * 60 * 60 * 24));
+        const days = Math.round((dd - od) / 86400000);
         const rev = price * qty;
-        const isRet = idx.ret !== -1 && (cols[idx.ret] === '1' || cols[idx.ret].toLowerCase() === 'true' || cols[idx.ret].toLowerCase() === 'yes') ? 1 : 0;
-        const cat = (idx.cat !== -1 && cols[idx.cat]) ? cols[idx.cat] : 'General';
+        const retVal = (idx.ret !== -1 && ['1', 'true', 'yes'].includes((c[idx.ret] || '').toLowerCase())) ? 1 : 0;
+        const cid = (idx.cid !== -1 && c[idx.cid]) ? c[idx.cid] : 'GUEST-' + i;
+        const cat = (idx.cat !== -1 && c[idx.cat]) ? c[idx.cat] : 'General';
 
-        cleanOrders++;
         totalRev += rev;
-        returnedCount += isRet;
-        catRev[cat] = (catRev[cat] || 0) + rev;
+        totalRet += retVal;
+        custOrders[cid] = (custOrders[cid] || 0) + 1;
+        custRev[cid] = (custRev[cid] || 0) + rev;
 
-        if (days <= 2) { win.fast.count++; win.fast.ret += isRet; }
-        else if (days <= 4) { win.norm.count++; win.norm.ret += isRet; }
-        else {
-          win.late.count++;
-          win.late.ret += isRet;
-          lateList.push({ oid, cat, od: cols[idx.od], dd: cols[idx.dd], days, rev, isRet });
-        }
+        if (days <= 3) { b.fast.n++; b.fast.r += retVal; }
+        else if (days <= 5) { b.del.n++; b.del.r += retVal; lateRows.push({ oid, cat, od: c[idx.od], dd: c[idx.dd], days, rev, retVal }); }
+        else { b.sev.n++; b.sev.r += retVal; lateRows.push({ oid, cat, od: c[idx.od], dd: c[idx.dd], days, rev, retVal }); }
+
+        parsed.push([oid, cid, cat, c[idx.od], c[idx.dd], price, qty, retVal, days, rev]);
       }
 
-      if (cleanOrders === 0) {
-        alert('No valid order rows found after cleaning. Check date format (YYYY-MM-DD) and positive prices.');
-        return;
-      }
+      const n = parsed.length;
+      if (!n) { alert('No valid rows found after cleaning.'); return; }
 
-      const latePct = ((win.late.count / cleanOrders) * 100).toFixed(1);
-      const retPct = ((returnedCount / cleanOrders) * 100).toFixed(1);
+      cleanedRowsForExport = [
+        ['order_id', 'customer_id', 'category', 'order_date', 'delivery_date', 'price', 'quantity', 'is_returned', 'delivery_days', 'revenue'],
+        ...parsed
+      ];
 
-      document.getElementById('kpiOrders').textContent = cleanOrders.toLocaleString('en-IN');
-      document.getElementById('kpiOrdersSub').textContent = 'Valid orders from ' + fileName;
-      document.getElementById('kpiRevenue').textContent = formatINR(totalRev);
-      document.getElementById('kpiRevenueSub').textContent = 'Avg Order Value: ' + formatINR(totalRev / cleanOrders);
-      document.getElementById('kpiLate').textContent = win.late.count + ' (' + latePct + '%)';
-      document.getElementById('kpiLateSub').textContent = (cleanOrders - win.late.count) + ' orders delivered on time (\u22644 days)';
-      document.getElementById('kpiReturn').textContent = retPct + '%';
-      document.getElementById('kpiReturnSub').textContent = returnedCount + ' total returned orders';
+      const lateCount = b.del.n + b.sev.n;
+      const latePct = ((lateCount / n) * 100).toFixed(1);
+      const retPct = ((totalRet / n) * 100).toFixed(1);
 
-      const catEntries = Object.entries(catRev).sort((a, b) => b[1] - a[1]);
-      document.getElementById('categoryBars').innerHTML = catEntries.map(([c, r]) => {
-        const pct = Math.round((r / totalRev) * 100);
-        return `<div class="bar-row"><div class="bar-head"><span>${c} (${formatINR(r)})</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
-      }).join('');
+      document.getElementById('kpiOrders').textContent = n.toLocaleString('en-IN');
+      document.getElementById('kpiOrdersSub').textContent = 'From ' + name;
+      document.getElementById('kpiRev').textContent = fmtINR(totalRev);
+      document.getElementById('kpiRevSub').textContent = 'Avg Order Value: ' + fmtINR(totalRev / n);
+      document.getElementById('kpiLate').textContent = lateCount + ' (' + latePct + '%)';
+      document.getElementById('kpiRet').textContent = retPct + '%';
 
-      const fRet = win.fast.count ? ((win.fast.ret / win.fast.count) * 100).toFixed(1) : '0.0';
-      const nRet = win.norm.count ? ((win.norm.ret / win.norm.count) * 100).toFixed(1) : '0.0';
-      const lRet = win.late.count ? ((win.late.ret / win.late.count) * 100).toFixed(1) : '0.0';
+      const fPct = b.fast.n ? ((b.fast.r / b.fast.n) * 100).toFixed(1) : '0.0';
+      const dPct = b.del.n ? ((b.del.r / b.del.n) * 100).toFixed(1) : '0.0';
+      const sPct = b.sev.n ? ((b.sev.r / b.sev.n) * 100).toFixed(1) : '0.0';
 
-      document.getElementById('deliveryBars').innerHTML = `
-        <div class="bar-row"><div class="bar-head"><span>1&ndash;2 Days (Fast) &bull; ${win.fast.count} orders</span><span>${fRet}% return</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, fRet * 3)}%"></div></div></div>
-        <div class="bar-row"><div class="bar-head"><span>3&ndash;4 Days (Normal) &bull; ${win.norm.count} orders</span><span>${nRet}% return</span></div><div class="bar-track"><div class="bar-fill warn" style="width:${Math.min(100, nRet * 3)}%"></div></div></div>
-        <div class="bar-row"><div class="bar-head"><span>5+ Days (Late) &bull; ${win.late.count} orders</span><span>${lRet}% return</span></div><div class="bar-track"><div class="bar-fill danger" style="width:${Math.min(100, lRet * 3)}%"></div></div></div>
-      `;
-      document.getElementById('deliveryInsight').textContent =
-        `Live Insight: ${win.late.count} out of ${cleanOrders} orders (${latePct}%) were delivered late (5+ days), with a ${lRet}% return rate.`;
+      document.getElementById('valFast').textContent = fPct + '%';
+      document.getElementById('valDelayed').textContent = dPct + '%';
+      document.getElementById('valSevere').textContent = sPct + '%';
+      document.getElementById('barFast').style.height = Math.min(100, parseFloat(fPct) * 2) + '%';
+      document.getElementById('barDelayed').style.height = Math.min(100, parseFloat(dPct) * 2) + '%';
+      document.getElementById('barSevere').style.height = Math.min(100, parseFloat(sPct) * 2) + '%';
+      document.getElementById('delayBadge').textContent = 'Severe Delay: ' + sPct + '%';
 
-      const lateCard = document.getElementById('lateOrdersCard');
-      const lateBody = document.getElementById('lateOrdersBody');
-      if (lateList.length > 0) {
+      const custIds = Object.keys(custOrders);
+      let repRev = 0, repCust = 0;
+      custIds.forEach(id => {
+        if (custOrders[id] > 1) { repCust++; repRev += custRev[id]; }
+      });
+      const repRevPct = totalRev ? ((repRev / totalRev) * 100).toFixed(1) : '0.0';
+      const oneRevPct = (100 - parseFloat(repRevPct)).toFixed(1);
+      const repCustPct = custIds.length ? ((repCust / custIds.length) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('donutRing').style.background =
+        `conic-gradient(#4f46e5 0% ${repRevPct}%, #cbd5e1 ${repRevPct}% 100%)`;
+      document.getElementById('donutCenter').textContent = repRevPct + '%';
+      document.getElementById('repeatBadge').textContent = 'Repeat Rev: ' + repRevPct + '%';
+      document.getElementById('legRepeatRev').textContent = repRevPct + '%';
+      document.getElementById('legOneRev').textContent = oneRevPct + '%';
+      document.getElementById('legRepeatCust').textContent = repCustPct + '%';
+
+      const lateCard = document.getElementById('lateCard');
+      if (lateRows.length) {
         lateCard.style.display = 'block';
-        lateBody.innerHTML = lateList.slice(0, 20).map(o => `
+        document.getElementById('lateTableBody').innerHTML = lateRows.slice(0, 25).map(r => `
           <tr>
-            <td><strong>${o.oid}</strong></td>
-            <td>${o.cat}</td>
-            <td>${o.od}</td>
-            <td>${o.dd}</td>
-            <td><span class="tag-late">${o.days} days</span></td>
-            <td>${formatINR(o.rev)}</td>
-            <td>${o.isRet ? 'Returned' : 'Delivered'}</td>
+            <td><strong>${r.oid}</strong></td>
+            <td>${r.cat}</td>
+            <td>${r.od}</td>
+            <td>${r.dd}</td>
+            <td><span class="tag-late">${r.days} days</span></td>
+            <td>${fmtINR(r.rev)}</td>
+            <td>${r.retVal ? 'Returned' : 'Delivered'}</td>
           </tr>
         `).join('');
       } else {
         lateCard.style.display = 'none';
       }
 
-      const pill = document.getElementById('dataStatus');
-      pill.textContent = 'Live File: ' + fileName;
-      pill.classList.add('live');
-      document.getElementById('resetBtn').style.display = 'inline-flex';
+      const pill = document.getElementById('filePill');
+      pill.textContent = 'Live: ' + name;
+      pill.classList.add('active-file');
+    }
+
+    function exportCleanedCSV() {
+      const csv = cleanedRowsForExport.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cleaned_ecommerce_orders.csv';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function downloadSampleCSV() {
       const sample = [
-        'order_id,category,order_date,delivery_date,price,quantity,is_returned',
-        'ORD-101,Apparel,2026-11-01,2026-11-03,1299,1,0',
-        'ORD-102,Electronics,2026-11-01,2026-11-07,4500,1,1',
-        'ORD-103,Home & Kitchen,2026-11-02,2026-11-05,850,2,0',
-        'ORD-104,Beauty & Care,2026-11-03,2026-11-04,600,1,0',
-        'ORD-105,Apparel,2026-11-04,2026-11-10,1800,1,1',
-        'ORD-106,Electronics,2026-11-05,2026-11-07,2999,1,0',
-        'ORD-107,Home & Kitchen,2026-11-06,2026-11-12,1450,1,1',
-        'ORD-108,Apparel,2026-11-07,2026-11-09,999,2,0'
+        'order_id,customer_id,category,order_date,delivery_date,price,quantity,is_returned',
+        'ORD-201,CUST-1,Apparel,2026-11-01,2026-11-03,1499,1,0',
+        'ORD-202,CUST-1,Electronics,2026-11-02,2026-11-09,5200,1,1',
+        'ORD-203,CUST-2,Home & Kitchen,2026-11-03,2026-11-07,950,2,0',
+        'ORD-204,CUST-3,Beauty & Care,2026-11-04,2026-11-05,650,1,0',
+        'ORD-205,CUST-2,Apparel,2026-11-05,2026-11-12,2100,1,1',
+        'ORD-206,CUST-4,Electronics,2026-11-06,2026-11-10,3400,1,0'
       ].join('\n');
       const blob = new Blob([sample], { type: 'text/csv' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'sample_business_orders.csv';
+      a.download = 'sample_orders.csv';
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function resetToDefault() {
+    function resetSample() {
       location.reload();
     }
   </script>
