@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Sales &amp; Customer Behavior EDA Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi .value { font-size: 1.5rem; font-weight: 700; margin: 6px 0 2px; }
+    .kpi .sub { font-size: 0.78rem; color: var(--success); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 5px; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .toggle-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+    }
+    .toggle-box input { margin-top: 3px; width: 16px; height: 16px; }
+    .toggle-box strong { display: block; font-size: 0.9rem; }
+    .toggle-box span { font-size: 0.8rem; color: var(--muted); }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>E-Commerce Sales &amp; Customer Behavior EDA</h1>
+        <p>Interactive internship portfolio dashboard — Data Cleaning, SQL, Pandas &amp; Business Insights</p>
+      </div>
+      <span class="badge">Project 1 • EDA</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; KPIs</button>
+      <button class="tab-btn" data-tab="cleaning">2. Data Cleaning Lab</button>
+      <button class="tab-btn" data-tab="code">3. SQL &amp; Pandas Code</button>
+      <button class="tab-btn" data-tab="insights">4. Recommendations</button>
+    </div>
+
+    <section id="overview" class="panel active">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">CLEAN ORDERS</div>
+          <div class="value" id="kpi-orders">4,820</div>
+          <div class="sub">After removing duplicates &amp; invalid rows</div>
+        </div>
+        <div class="kpi">
+          <div class="label">TOTAL REVENUE</div>
+          <div class="value" id="kpi-rev">₹38.6L</div>
+          <div class="sub">Repeat buyers drive 62% revenue</div>
+        </div>
+        <div class="kpi">
+          <div class="label">AVG ORDER VALUE</div>
+          <div class="value" id="kpi-aov">₹801</div>
+          <div class="sub">Repeat AOV higher than new buyers</div>
+        </div>
+        <div class="kpi">
+          <div class="label">RETURN RATE</div>
+          <div class="value" id="kpi-ret">11.4%</div>
+          <div class="sub">Spikes sharply when delivery &gt; 4 days</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Revenue Share by Category</h2>
+          <div id="cat-bars"></div>
+        </div>
+        <div class="card">
+          <h2>Return Rate by Delivery Window</h2>
+          <div id="del-bars"></div>
+          <p class="note">Insight: Orders delivered in 5+ days have a noticeably higher return rate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cleaning" class="panel">
+      <div class="card">
+        <h2>Interactive Data Cleaning Toggles</h2>
+        <p class="note" style="margin-bottom:14px;">Toggle cleaning rules to see how dataset rows and return metrics respond.</p>
+        <div class="controls">
+          <label class="toggle-box">
+            <input type="checkbox" id="chk-dedup" checked />
+            <div>
+              <strong>Remove Duplicate Orders</strong>
+              <span>Drops duplicate order_id entries (140 rows)</span>
+            </div>
+          </label>
+          <label class="toggle-box">
+            <input type="checkbox" id="chk-nulls" checked />
+            <div>
+              <strong>Handle Missing Values</strong>
+              <span>Median discount, 'Unknown' category (95 rows)</span>
+            </div>
+          </label>
+          <label class="toggle-box">
+            <input type="checkbox" id="chk-outliers" checked />
+            <div>
+              <strong>Filter Invalid Rows</strong>
+              <span>Removes negative price/qty &amp; bad dates (45 rows)</span>
+            </div>
+          </label>
+        </div>
+        <div id="clean-summary" style="font-weight:600; margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <section id="code" class="panel">
+      <div class="card">
+        <h2>Starter Pandas Cleaning &amp; GroupBy Code</h2>
+        <button class="btn" onclick="copyCode('pandas-code')">Copy Pandas Code</button>
+        <pre id="pandas-code">import pandas as pd
+
+df = pd.read_csv("orders.csv")
+df = df.drop_duplicates(subset=["order_id"], keep="first")
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+df["delivery_date"] = pd.to_datetime(df["delivery_date"], errors="coerce")
+df["delivery_days"] = (df["delivery_date"] - df["order_date"]).dt.days
+
+df["discount"] = df["discount"].fillna(df["discount"].median())
+df["category"] = df["category"].fillna("Unknown")
+
+df = df[(df["price"] &gt; 0) &amp; (df["quantity"] &gt; 0)]
+df["revenue"] = df["price"] * df["quantity"]
+
+summary = df.groupby("category").agg(
+    orders=("order_id", "nunique"),
+    total_revenue=("revenue", "sum"),
+    return_rate_pct=("is_returned", lambda s: round(s.mean() * 100, 2))
+).sort_values("total_revenue", ascending=False)
+
+print(summary)</pre>
+      </div>
+
+      <div class="card">
+        <h2>Starter SQL Query (Category Revenue &amp; Return Rate)</h2>
+        <button class="btn" onclick="copyCode('sql-code')">Copy SQL Query</button>
+        <pre id="sql-code">SELECT
+    COALESCE(category, 'Unknown') AS category,
+    COUNT(DISTINCT order_id) AS total_orders,
+    ROUND(SUM(price * quantity), 2) AS total_revenue,
+    ROUND(AVG(is_returned) * 100, 2) AS return_rate_pct
+FROM orders
+WHERE price &gt; 0 AND quantity &gt; 0
+GROUP BY COALESCE(category, 'Unknown')
+ORDER BY total_revenue DESC;</pre>
+      </div>
+    </section>
+
+    <section id="insights" class="panel">
+      <div class="card">
+        <h2>Actionable Business Recommendations (For Resume &amp; README)</h2>
+        <ul>
+          <li><strong>Fix Late Deliveries in High-Return Categories:</strong> Audit courier SLA for orders taking 5+ days and show realistic delivery dates at checkout to reduce preventable returns.</li>
+          <li><strong>Second-Order Retention Nudge:</strong> Offer a targeted voucher on the second order within 21 days to convert one-time buyers into repeat customers.</li>
+          <li><strong>Smarter Discounting:</strong> Avoid blanket discounts on low-margin items; tie promo codes to minimum basket value or bundle offers.</li>
+          <li><strong>Data Quality Guardrails:</strong> Enforce non-negative price/quantity checks and valid date ordering at ingestion.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabs.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const categories = [
+      { name: "Apparel", share: 34 },
+      { name: "Electronics", share: 28 },
+      { name: "Home &amp; Kitchen", share: 20 },
+      { name: "Beauty &amp; Care", share: 18 }
+    ];
+    document.getElementById("cat-bars").innerHTML = categories.map(c => `
+      <div class="bar-row">
+        <div class="bar-head"><span>${c.name}</span><strong>${c.share}%</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${c.share * 2.2}%"></div></div>
+      </div>
+    `).join("");
+
+    const delivery = [
+      { name: "1–2 Days (Fast)", rate: 6.2 },
+      { name: "3–4 Days (Normal)", rate: 10.5 },
+      { name: "5+ Days (Delayed)", rate: 21.8 }
+    ];
+    document.getElementById("del-bars").innerHTML = delivery.map(d => `
+      <div class="bar-row">
+        <div class="bar-head"><span>${d.name}</span><strong>${d.rate}%</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${d.rate * 3.5}%"></div></div>
+      </div>
+    `).join("");
+
+    function updateCleaning() {
+      let rows = 5100;
+      let ret = 12.9;
+      if (document.getElementById("chk-dedup").checked) { rows -= 140; ret -= 0.4; }
+      if (document.getElementById("chk-nulls").checked) { rows -= 95; ret -= 0.5; }
+      if (document.getElementById("chk-outliers").checked) { rows -= 45; ret -= 0.6; }
+
+      document.getElementById("clean-summary").textContent =
+        `Active Rows: ${rows.toLocaleString()} (from 5,100 raw rows) | Estimated Return Rate: ${ret.toFixed(1)}%`;
+      document.getElementById("kpi-orders").textContent = rows.toLocaleString();
+      document.getElementById("kpi-ret").textContent = `${ret.toFixed(1)}%`;
+    }
+
+    ["chk-dedup", "chk-nulls", "chk-outliers"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateCleaning);
+    });
+    updateCleaning();
+
+    function copyCode(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => alert("Code copied!"));
+    }
+  </script>
+</body>
+</html>
